@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Captured Leads | Dealership Voice Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .leads-page { max-width: 900px; margin: 0 auto; padding: 24px; }
+    .leads-page h1 { font-size: 1.5rem; margin-bottom: 8px; }
+    .leads-page .back { display: inline-block; color: var(--accent); text-decoration: none; margin-bottom: 20px; font-size: 0.9rem; }
+    .leads-page .back:hover { text-decoration: underline; }
+    .leads-table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+    .leads-table th, .leads-table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+    .leads-table th { background: var(--surface2); font-weight: 600; font-size: 0.85rem; color: var(--textMuted); }
+    .leads-table tr:last-child td { border-bottom: none; }
+    .leads-table .intent { font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; background: var(--surface2); color: var(--textMuted); }
+    .empty { color: var(--textMuted); padding: 40px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="leads-page">
+    <a href="/" class="back">← Back to Voice Agent</a>
+    <h1>Captured leads</h1>
+    <p style="color: var(--textMuted); font-size: 0.9rem; margin-bottom: 20px;">Leads captured by the voice agent. Export or integrate with your CRM.</p>
+    <div id="leadsContainer">
+      <p class="empty">Loading...</p>
+    </div>
+  </div>
+  <script>
+    fetch('/api/leads')
+      .then(function (r) { return r.json(); })
+      .then(function (leads) {
+        var container = document.getElementById('leadsContainer');
+        if (!leads.length) {
+          container.innerHTML = '<p class="empty">No leads yet. Use the voice agent to capture leads.</p>';
+          return;
+        }
+        var table = '<table class="leads-table"><thead><tr><th>Time</th><th>Intent</th><th>Name</th><th>Phone</th><th>Email</th><th>Interest</th></tr></thead><tbody>';
+        leads.forEach(function (l) {
+          var time = l.createdAt ? new Date(l.createdAt).toLocaleString() : '';
+          table += '<tr><td>' + time + '</td><td><span class="intent">' + (l.intent || '') + '</span></td><td>' + (l.name || '') + '</td><td>' + (l.phone || '') + '</td><td>' + (l.email || '') + '</td><td>' + (l.vehicleInterest || l.rawInterest || '') + '</td></tr>';
+        });
+        table += '</tbody></table>';
+        container.innerHTML = table;
+      })
+      .catch(function () {
+        document.getElementById('leadsContainer').innerHTML = '<p class="empty">Could not load leads. Is the server running?</p>';
+      });
+  </script>
+</body>
+</html>

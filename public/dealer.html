@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dealer | Dealership Voice Agent</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .dealer-page { max-width: 560px; margin: 0 auto; padding: 28px; }
+    .dealer-page h1 { font-size: 1.4rem; margin-bottom: 8px; }
+    .dealer-page .back { display: inline-block; color: var(--accent); text-decoration: none; margin-bottom: 20px; font-size: 0.9rem; }
+    .dealer-page .back:hover { text-decoration: underline; }
+    .call-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 24px; }
+    .call-card .label { color: var(--textMuted); font-size: 0.85rem; margin-bottom: 6px; }
+    .call-card .number { font-size: 1.5rem; font-weight: 600; letter-spacing: 0.02em; }
+    .call-card .hint { color: var(--textMuted); font-size: 0.85rem; margin-top: 12px; }
+    .sarvam-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+    .sarvam-card h3 { font-size: 0.95rem; margin-bottom: 10px; }
+    .sarvam-card p { color: var(--textMuted); font-size: 0.88rem; line-height: 1.5; }
+    .sarvam-card ul { margin: 10px 0 0 18px; color: var(--textMuted); font-size: 0.88rem; }
+  </style>
+</head>
+<body>
+  <div class="dealer-page">
+    <a href="/" class="back">← Back to app</a>
+    <h1>Dealer: call the voice agent</h1>
+    <p style="color: var(--textMuted); font-size: 0.9rem; margin-bottom: 24px;">Use the number below to reach the AI voice assistant. The call is powered by Sarvam AI for natural, low-latency conversation in your language.</p>
+
+    <div class="call-card">
+      <div class="label">Call this number</div>
+      <div class="number" id="phoneNumber">—</div>
+      <div class="hint">When you call, the agent will greet you and ask how it can help (new car, used car, service, test drive). It will capture the lead and save it for follow-up.</div>
+    </div>
+
+    <div class="sarvam-card">
+      <h3>Where Sarvam is used</h3>
+      <p>This voice pipeline uses Sarvam AI for real, human-like 2-way conversation:</p>
+      <ul>
+        <li><strong>Speech-to-Text (Saaras v3)</strong> – Caller’s speech is transcribed in the same language (Hindi, English, or other Indian languages).</li>
+        <li><strong>Text-to-Speech (Bulbul v3)</strong> – Agent replies are spoken in a natural voice (e.g. Hindi or English) so the dealer or customer can talk on a normal phone call.</li>
+      </ul>
+      <p style="margin-top: 12px;">The number is your Twilio number. Configure it in Twilio so the “Voice” webhook points to this app’s <code>/voice/incoming</code> URL (see README).</p>
+    </div>
+
+    <p style="margin-top: 20px;"><a href="/leads.html" class="link">View captured leads →</a></p>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('phoneNumber');
+      fetch('/api/config').then(function (r) { return r.json(); }).then(function (d) {
+        el.textContent = d.phoneNumber || 'Set TWILIO_PHONE_NUMBER in .env';
+      }).catch(function () {
+        el.textContent = 'Set TWILIO_PHONE_NUMBER in .env';
+      });
+    })();
+  </script>
+</body>
+</html>

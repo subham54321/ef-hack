@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dealership Voice Agent | Capture Every Lead</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">▸</span>
+        <span>Dealership Voice Agent</span>
+      </div>
+      <p class="tagline">Never miss a lead. 24/7 AI voice assistant for your dealership.</p>
+    </header>
+
+    <main class="main">
+      <div class="agent-card">
+        <div class="agent-avatar" id="avatar">
+          <span class="pulse" id="pulse"></span>
+          <span class="mic-icon" id="micIcon">🎙</span>
+        </div>
+        <h2>Voice assistant</h2>
+        <p class="agent-desc">Say "new car", "used car", "service", or "test drive". I'll qualify your lead and capture contact details.</p>
+
+        <div class="chat-panel" id="chatPanel">
+          <div class="messages" id="messages"></div>
+          <div class="input-row">
+            <input type="text" id="textInput" placeholder="Type or use voice..." autocomplete="off">
+            <button type="button" class="btn-voice" id="voiceBtn" title="Hold to talk">
+              <span class="btn-voice-inner">Hold to talk</span>
+            </button>
+            <button type="button" class="btn-send" id="sendBtn">Send</button>
+          </div>
+        </div>
+
+        <p class="hint" id="hint">Click "Start" to begin, or type your message below.</p>
+        <button type="button" class="btn-primary" id="startBtn">Start conversation</button>
+      </div>
+
+      <aside class="sidebar">
+        <h3>Why this matters</h3>
+        <ul>
+          <li>Dealerships lose 40–50L monthly to missed calls and after-hours leads.</li>
+          <li>This agent answers 24/7, qualifies intent, and captures contact info.</li>
+          <li>Every lead is saved and ready for your sales team to follow up.</li>
+        </ul>
+        <div class="leads-cta">
+          <a href="/dealer.html" class="link">Dealer: call the agent</a><br>
+          <a href="/leads.html" class="link">View captured leads →</a>
+        </div>
+      </aside>
+    </main>
+  </div>
+  <script src="voice.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

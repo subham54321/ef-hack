@@ -1,0 +1,20 @@
+{
+  "name": "dealership-voice-agent",
+  "version": "1.0.0",
+  "description": "AI voice conversational agent for automotive dealerships to capture missed leads",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "keywords": ["voice", "automotive", "dealership", "conversational-ai"],
+  "license": "MIT",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "dotenv": "^16.3.1",
+    "form-data": "^4.0.0",
+    "twilio": "^5.0.0",
+    "ws": "^8.18.0"
+  }
+}
